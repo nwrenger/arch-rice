@@ -55,7 +55,7 @@ function update --argument-names line
                 --icon network-vpn \
                 --accent '#b4befe' \
                 --app 'VPN connected' \
-                vpn 100 100 >/dev/null
+                info 100 100 >/dev/null
         end
     else
         if test "$previous" != unknown
@@ -63,7 +63,7 @@ function update --argument-names line
                 --icon network-vpn-disconnected \
                 --accent '#6c7086' \
                 --app 'VPN disconnected' \
-                vpn 0 100 >/dev/null
+                info 0 100 >/dev/null
         end
     end
 

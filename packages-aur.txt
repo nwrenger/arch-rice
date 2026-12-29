@@ -1,7 +1,6 @@
 awob-bin
 awob-listener-pipewire-bin
 catppuccin-cursors-mocha
-chroncal-bin
 cliamp
 enpass-bin
 grimblast-git
@@ -9,6 +8,7 @@ iriunwebcam-bin
 limine-entry-tool
 limine-snapper-sync
 localsend-bin
+omniclicker
 opentabletdriver
 osu-lazer-bin
 osu-mime
@@ -19,5 +19,4 @@ python-steam
 ttf-ia-writer
 visual-studio-code-bin
 wlctl-bin
-xclicker
 zen-browser-bin

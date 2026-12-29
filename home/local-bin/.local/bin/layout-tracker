@@ -1,0 +1,43 @@
+#!/usr/bin/env fish
+
+set -l socket "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+
+function publish --argument-names layout
+    switch "$layout"
+        case 'German*'
+            set short DE
+        case 'English (US)*'
+            set short US
+        case '*'
+            set short "$layout"
+    end
+
+    jq -cn --arg text "$short" --arg tooltip "$layout" \
+        '{text: $text, tooltip: $tooltip}'
+end
+
+# Publish initial layout without OSD
+set -l previous (hyprctl -j devices | jq -r \
+    'first(.keyboards[] | select(.main == true) | .active_keymap) // empty')
+
+if test -n "$previous"
+    publish "$previous"
+end
+
+# Listen for layout changes
+socat -u UNIX-CONNECT:"$socket" STDOUT | while read -l line
+    string match -q 'activelayout>>*,*' -- "$line"; or continue
+
+    set -l layout (string replace -r '^activelayout>>[^,]*,' '' -- "$line")
+
+    test "$layout" = "$previous"; and continue
+    set previous "$layout"
+
+    publish "$layout"
+
+    awob send --preempt \
+        --icon input-keyboard-symbolic \
+        --accent '#94e2d5' \
+        --app "$layout" \
+        info 100 100 >/dev/null
+end

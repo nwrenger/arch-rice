@@ -17,6 +17,7 @@ cups
 cups-pk-helper
 discord
 dkms nvidia
+dotnet-runtime-10.0
 efibootmgr
 exfatprogs
 fastfetch
@@ -91,6 +92,7 @@ simple-scan
 slurp
 smartmontools
 snapper
+socat
 sof-firmware
 sqlitebrowser
 sshfs

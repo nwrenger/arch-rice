@@ -1,3 +1,10 @@
 #!/usr/bin/env fish
 
-grimblast --wait 0.15 save area - | magick png:- -shave 1x1 png:- | satty --filename -
+set -l tmp (mktemp --suffix=.png)
+or exit 1
+
+if grimblast --wait 0.15 save area "$tmp"; and test -s "$tmp"
+    magick "$tmp" -shave 1x1 png:- | satty --filename -
+end
+
+rm -f -- "$tmp"

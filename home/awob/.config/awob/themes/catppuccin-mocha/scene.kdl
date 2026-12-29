@@ -45,25 +45,25 @@ scene {
 
     // Event label
     text z=1 value="{truncate($app ?? label($event), 24)}" \
-        x=46 y="{$event == 'vpn' ? 22 : 12}" \
+        x=46 y="{$event == 'info' ? 22 : 12}" \
         font="FiraCode Nerd Font 13" \
-        colour="{$event == 'vpn' ? $accent : $text}"
+        colour="{$event == 'info' ? $accent : $text}"
 
-    // Percentage (hidden for VPN)
+    // Percentage (hidden for info events)
     text z=1 anchor="top-right" \
-        value="{$event == 'vpn' ? '' : int($progress * 100)}{$event == 'vpn' ? '' : '%'}" \
+        value="{$event == 'info' ? '' : int($progress * 100)}{$event == 'info' ? '' : '%'}" \
         x=14 y=12 font="FiraCode Nerd Font 13" \
         colour="$text"
 
-    // Progress track (transparent for VPN)
+    // Progress track (transparent for info events)
     rect z=1 x=46 y=38 width="100%-60" height=6 \
         radius=3 \
-        fill="{$event == 'vpn' ? $transparent : $surface}"
+        fill="{$event == 'info' ? $transparent : $surface}"
 
-    // Progress bar (transparent for VPN)
+    // Progress bar (transparent for info events)
     bar z=2 x=46 y=38 width="100%-60" height=6 \
         radius=3 \
-        fill="{$event == 'vpn' ? $transparent : $accent}" \
+        fill="{$event == 'info' ? $transparent : $accent}" \
         min=0 max="$max" value="$value" \
         from="{$lastValue ?? $value}"
 }
